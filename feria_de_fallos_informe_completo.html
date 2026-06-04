@@ -1,0 +1,421 @@
+
+<h2 class="sr-only">Informe ejecutivo completo de la Feria de Fallos. 96 respuestas totales, 89.6% satisfacción positiva, análisis por carrera, apps, timeline y sugerencias.</h2>
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .d{font-family:var(--font-sans);padding:1.5rem 0;color:var(--color-text-primary)}
+  .section{margin-bottom:1.75rem}
+  .sec-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+  .sec-label::after{content:'';flex:1;height:.5px;background:var(--color-border-tertiary)}
+  .kpi4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .kpi2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px}
+  .kpi-lbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+  .kpi-val{font-size:26px;font-weight:500;line-height:1;margin-bottom:3px}
+  .kpi-sub{font-size:11px;color:var(--color-text-secondary)}
+  .green{color:var(--color-text-success)}
+  .blue{color:var(--color-text-info)}
+  .warn{color:var(--color-text-warning)}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+  .card-title{font-size:13px;font-weight:500;margin-bottom:3px}
+  .card-note{font-size:11px;color:var(--color-text-secondary);margin-bottom:14px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bl{min-width:108px;text-align:right;font-size:11px;color:var(--color-text-secondary)}
+  .bl-sm{min-width:80px;text-align:right;font-size:11px;color:var(--color-text-secondary)}
+  .bt{flex:1;background:var(--color-background-secondary);border-radius:3px;height:18px;overflow:hidden}
+  .bf{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:500;min-width:20px}
+  .bv{min-width:28px;font-size:10px;color:var(--color-text-secondary)}
+  .split-bar{display:flex;border-radius:4px;overflow:hidden;height:32px;margin:10px 0}
+  .split-seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:11px;color:var(--color-text-secondary)}
+  .ld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+  .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500}
+  .bg-g{background:var(--color-background-success);color:var(--color-text-success)}
+  .bg-b{background:var(--color-background-info);color:var(--color-text-info)}
+  .bg-w{background:var(--color-background-warning);color:var(--color-text-warning)}
+  .insight-row{display:flex;gap:10px;padding:9px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:12px;line-height:1.5}
+  .insight-row:last-child{border-bottom:none;padding-bottom:0}
+  .ii{font-size:16px;flex-shrink:0;margin-top:1px}
+  .nps-ring{display:flex;align-items:center;gap:20px}
+  .prog-wrap{margin-bottom:8px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;color:var(--color-text-secondary)}
+  .prog-track{height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+  .prog-fill{height:100%;border-radius:4px}
+  table.ctable{width:100%;border-collapse:collapse;font-size:11px}
+  table.ctable th{padding:6px 8px;text-align:left;font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);border-bottom:.5px solid var(--color-border-tertiary)}
+  table.ctable td{padding:7px 8px;border-bottom:.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+  table.ctable tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
+  .p-exc{background:#dbeeff;color:#185FA5}
+  .p-bue{background:#e1f5ee;color:#0F6E56}
+  .p-reg{background:#faeeda;color:#854F0B}
+  .p-mal{background:#fcebeb;color:#A32D2D}
+  .quote{background:var(--color-background-secondary);border-left:3px solid var(--color-border-info);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:10px 12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5;font-style:italic}
+  .header-band{border-bottom:.5px solid var(--color-border-tertiary);padding-bottom:1.25rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-start}
+  .tabs{display:flex;gap:0;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:14px;width:fit-content}
+  .tab{padding:6px 14px;font-size:12px;cursor:pointer;border:none;background:transparent;color:var(--color-text-secondary)}
+  .tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+  .tab-content{display:none}.tab-content.show{display:block}
+</style>
+
+<div class="d">
+
+  <div class="header-band">
+    <div>
+      <div style="font-size:20px;font-weight:500;margin-bottom:5px">Informe Ejecutivo · Feria de Fallos</div>
+      <div style="font-size:12px;color:var(--color-text-secondary)">Análisis completo de retroalimentación &nbsp;·&nbsp; 28 mayo 2026 &nbsp;·&nbsp; 8 carreras &nbsp;·&nbsp; 96 respuestas</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <span class="badge bg-g"><i class="ti ti-circle-check" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>89.6% satisfacción</span>
+      <span class="badge bg-b"><i class="ti ti-trending-up" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>NPS: +44.8</span>
+    </div>
+  </div>
+
+  <!-- KPIs principales -->
+  <div class="section">
+    <div class="sec-label">Resumen ejecutivo</div>
+    <div class="kpi4">
+      <div class="kpi">
+        <div class="kpi-lbl">Total respuestas</div>
+        <div class="kpi-val">96</div>
+        <div class="kpi-sub">8 carreras representadas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Satisfacción positiva</div>
+        <div class="kpi-val green">89.6%</div>
+        <div class="kpi-sub">Excelente + Buena</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Impacto educativo</div>
+        <div class="kpi-val green">81.3%</div>
+        <div class="kpi-sub">Aprendizaje real reportado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Score NPS-like</div>
+        <div class="kpi-val blue">+44.8</div>
+        <div class="kpi-sub">Promotores vs detractores</div>
+      </div>
+    </div>
+    <div class="kpi3" style="margin-top:10px">
+      <div class="kpi">
+        <div class="kpi-lbl">Ya sabían reaccionar</div>
+        <div class="kpi-val">32.3%</div>
+        <div class="kpi-sub">31 de 96 personas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">App más crítica</div>
+        <div class="kpi-val" style="font-size:18px;padding-top:4px">WhatsApp</div>
+        <div class="kpi-sub">35.4% de menciones</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Pico de respuestas</div>
+        <div class="kpi-val">13:40</div>
+        <div class="kpi-sub">30 respuestas en 5 minutos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Satisfacción + NPS breakdown -->
+  <div class="section">
+    <div class="sec-label">Satisfacción y calificación del evento</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Calificación general</div>
+        <div class="card-note">Distribución de valoraciones · 96 respuestas</div>
+        <div class="legend">
+          <span style="display:flex;align-items:center;gap:4px"><span class="ld" style="background:#3266ad"></span>Excelente 55.2%</span>
+          <span style="display:flex;align-items:center;gap:4px"><span class="ld" style="background:#73b0d8"></span>Buena 34.4%</span>
+          <span style="display:flex;align-items:center;gap:4px"><span class="ld" style="background:#f0c060"></span>Regular 9.4%</span>
+          <span style="display:flex;align-items:center;gap:4px"><span class="ld" style="background:#e05a4a"></span>Mala 1.0%</span>
+        </div>
+        <div style="position:relative;height:190px"><canvas id="satPie" role="img" aria-label="Pastel: Excelente 53, Buena 33, Regular 9, Mala 1">Excelente 55.2%, Buena 34.4%, Regular 9.4%, Mala 1.0%.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Desglose NPS-like</div>
+        <div class="card-note">Promotores, neutros y detractores</div>
+        <div class="split-bar" style="margin-top:16px">
+          <div class="split-seg" style="width:55.2%;background:#3266ad;color:#fff">Promotores 55.2%</div>
+          <div class="split-seg" style="width:34.4%;background:#b3cfed;color:#185FA5">Neutros 34.4%</div>
+          <div class="split-seg" style="width:10.4%;background:#f4d090;color:#854F0B">Det. 10%</div>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:6px 0 16px">NPS = Promotores% − Detractores% = 55.2 − 10.4 = <strong>+44.8</strong></p>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Excelente</span><span>53 resp.</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:100%;background:#3266ad"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Buena</span><span>33 resp.</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:62%;background:#73b0d8"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Regular</span><span>9 resp.</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:17%;background:#f0c060"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Mala</span><span>1 resp.</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:2%;background:#e05a4a"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asistencia por carrera -->
+  <div class="section">
+    <div class="sec-label">Participación y satisfacción por carrera</div>
+    <div class="card">
+      <div class="card-title">Asistentes por carrera con calificación</div>
+      <div class="card-note">Número de respuestas y distribución de satisfacción · click en carrera para detalles</div>
+      <table class="ctable">
+        <thead><tr>
+          <th>Carrera</th>
+          <th style="text-align:right">Total</th>
+          <th style="text-align:right">% del evento</th>
+          <th>Distribución calificación</th>
+          <th style="text-align:right">% Positivo</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>MAC</strong></td><td style="text-align:right">59</td><td style="text-align:right">61.5%</td>
+            <td><span class="pill p-exc">Exc 32</span> <span class="pill p-bue">Bue 21</span> <span class="pill p-reg">Reg 5</span> <span class="pill p-mal">Mal 1</span></td>
+            <td style="text-align:right">89.8%</td>
+          </tr>
+          <tr>
+            <td>Relaciones Internacionales</td><td style="text-align:right">13</td><td style="text-align:right">13.5%</td>
+            <td><span class="pill p-exc">Exc 10</span> <span class="pill p-bue">Bue 3</span></td>
+            <td style="text-align:right;color:var(--color-text-success)"><strong>100%</strong></td>
+          </tr>
+          <tr>
+            <td>Diseño Gráfico</td><td style="text-align:right">8</td><td style="text-align:right">8.3%</td>
+            <td><span class="pill p-exc">Exc 6</span> <span class="pill p-bue">Bue 1</span> <span class="pill p-reg">Reg 1</span></td>
+            <td style="text-align:right">87.5%</td>
+          </tr>
+          <tr>
+            <td>Actuaría</td><td style="text-align:right">5</td><td style="text-align:right">5.2%</td>
+            <td><span class="pill p-exc">Exc 2</span> <span class="pill p-bue">Bue 2</span> <span class="pill p-reg">Reg 1</span></td>
+            <td style="text-align:right">80%</td>
+          </tr>
+          <tr>
+            <td>Arquitectura</td><td style="text-align:right">5</td><td style="text-align:right">5.2%</td>
+            <td><span class="pill p-exc">Exc 2</span> <span class="pill p-bue">Bue 2</span> <span class="pill p-reg">Reg 1</span></td>
+            <td style="text-align:right">80%</td>
+          </tr>
+          <tr>
+            <td>Ingeniería Civil</td><td style="text-align:right">4</td><td style="text-align:right">4.2%</td>
+            <td><span class="pill p-exc">Exc 1</span> <span class="pill p-bue">Bue 3</span></td>
+            <td style="text-align:right">100%</td>
+          </tr>
+          <tr>
+            <td>Pedagogía / Lengua y Lit.</td><td style="text-align:right">2</td><td style="text-align:right">2.1%</td>
+            <td><span class="pill p-bue">Bue 1</span> <span class="pill p-reg">Reg 1</span></td>
+            <td style="text-align:right">50%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin-top:10px"><i class="ti ti-info-circle" style="font-size:13px;vertical-align:-2px" aria-hidden="true"></i>&nbsp; Relaciones Internacionales e Ing. Civil lograron 100% de satisfacción positiva, aunque con menor volumen de asistentes.</p>
+    </div>
+  </div>
+
+  <!-- Apps + comportamiento -->
+  <div class="section">
+    <div class="sec-label">Apps críticas y comportamiento ante caídas</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">App más crítica cuando cae</div>
+        <div class="card-note">Menciones consolidadas · 96 respuestas</div>
+        <div class="bar-row"><span class="bl">WhatsApp</span><div class="bt"><div class="bf" style="width:100%;background:#1D9E75;color:#fff">34</div></div><span class="bv">35.4%</span></div>
+        <div class="bar-row"><span class="bl">BBVA / Banco</span><div class="bt"><div class="bf" style="width:50%;background:#3ec496;color:#fff">17</div></div><span class="bv">17.7%</span></div>
+        <div class="bar-row"><span class="bl">A mí no me pasa</span><div class="bt"><div class="bf" style="width:41%;background:#888780;color:#fff">14</div></div><span class="bv">14.6%</span></div>
+        <div class="bar-row"><span class="bl">Facebook</span><div class="bt"><div class="bf" style="width:24%;background:#9FE1CB;color:#0F6E56">8</div></div><span class="bv">8.3%</span></div>
+        <div class="bar-row"><span class="bl">Spotify</span><div class="bt"><div class="bf" style="width:21%;background:#c5edd9;color:#0F6E56">7</div></div><span class="bv">7.3%</span></div>
+        <div class="bar-row"><span class="bl">Netflix/Disney+</span><div class="bt"><div class="bf" style="width:15%;background:#ddf4ec;color:#085041">5</div></div><span class="bv">5.2%</span></div>
+        <div class="bar-row"><span class="bl">YouTube / otros</span><div class="bt"><div class="bf" style="width:11%;background:#eef9f5;color:#085041">4</div></div><span class="bv">4.2%</span></div>
+        <div class="bar-row"><span class="bl">TikTok</span><div class="bt"><div class="bf" style="width:6%;background:#f2fbf7;color:#085041">2</div></div><span class="bv">2.1%</span></div>
+        <div class="bar-row"><span class="bl">Instagram / X</span><div class="bt"><div class="bf" style="width:5%;background:#f5fcfa;color:#085041">2</div></div><span class="bv">2.1%</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">¿Ya sabías que revisar X/Twitter era la solución?</div>
+        <div class="card-note">Nivel de conocimiento previo al evento</div>
+        <div class="split-bar" style="margin:16px 0 8px">
+          <div class="split-seg" style="width:67.7%;background:#e05a4a;color:#fff;gap:4px">
+            <i class="ti ti-alert-triangle" style="font-size:13px" aria-hidden="true"></i> 67.7% no sabía
+          </div>
+          <div class="split-seg" style="width:32.3%;background:#9FE1CB;color:#0F6E56">32.3% sí sabía</div>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:16px">65 personas reiniciaron sus datos pensando que era su internet. Solo 31 ya revisaban redes sociales primero.</p>
+        <div style="position:relative;height:160px"><canvas id="reacChart" role="img" aria-label="Dona: 65 no sabían, 31 ya sabían">No sabía: 65 (67.7%), Ya sabía: 31 (32.3%).</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impacto educativo -->
+  <div class="section">
+    <div class="sec-label">Impacto educativo percibido</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">¿Fue útil la información?</div>
+        <div class="card-note">Percepción del valor educativo del contenido</div>
+        <div style="position:relative;height:200px"><canvas id="utilChart" role="img" aria-label="Barras: Aprendí mucho 78, Solo puntos 9, Amnesia 9">Aprendí 81.3%, Solo puntos 9.4%, Amnesia 9.4%.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Conocimiento previo vs aprendizaje</div>
+        <div class="card-note">Cruce: reacción ante caídas × utilidad percibida</div>
+        <div style="margin-top:8px">
+          <p style="font-size:12px;font-weight:500;margin-bottom:8px">Quienes <em>no</em> sabían reaccionar (65 personas):</p>
+          <div class="bar-row"><span class="bl-sm">Aprendieron</span><div class="bt"><div class="bf" style="width:84.6%;background:#1D9E75;color:#fff">55</div></div><span class="bv">84.6%</span></div>
+          <div class="bar-row"><span class="bl-sm">Amnesia</span><div class="bt"><div class="bf" style="width:9.2%;background:#f0c060;color:#854F0B">6</div></div><span class="bv">9.2%</span></div>
+          <div class="bar-row"><span class="bl-sm">Solo puntos</span><div class="bt"><div class="bf" style="width:6.2%;background:#e09060;color:#fff">4</div></div><span class="bv">6.2%</span></div>
+          <div style="height:.5px;background:var(--color-border-tertiary);margin:12px 0"></div>
+          <p style="font-size:12px;font-weight:500;margin-bottom:8px">Quienes <em>ya</em> sabían reaccionar (31 personas):</p>
+          <div class="bar-row"><span class="bl-sm">Aprendieron</span><div class="bt"><div class="bf" style="width:74.2%;background:#5DCAA5;color:#fff">23</div></div><span class="bv">74.2%</span></div>
+          <div class="bar-row"><span class="bl-sm">Amnesia</span><div class="bt"><div class="bf" style="width:9.7%;background:#f0c060;color:#854F0B">3</div></div><span class="bv">9.7%</span></div>
+          <div class="bar-row"><span class="bl-sm">Solo puntos</span><div class="bt"><div class="bf" style="width:16.1%;background:#ccc;color:#444">5</div></div><span class="bv">16.1%</span></div>
+          <p style="font-size:11px;color:var(--color-text-secondary);margin-top:10px">Incluso quienes ya conocían el tema (32%) reportaron haber aprendido algo nuevo en un 74%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section">
+    <div class="sec-label">Flujo temporal de respuestas</div>
+    <div class="card">
+      <div class="card-title">Respuestas recibidas por intervalo de 5 minutos</div>
+      <div class="card-note">El evento capturó la mayoría de respuestas entre 13:10 y 13:50 hrs · pico a las 13:40</div>
+      <div style="position:relative;height:200px"><canvas id="timeChart" role="img" aria-label="Línea temporal: pico de 30 respuestas a las 13:40">Respuestas por intervalo: 13:10=4, 13:20=8, 13:25=8, 13:30=10, 13:35=14, 13:40=30, 13:45=15, 13:50=2.</canvas></div>
+    </div>
+  </div>
+
+  <!-- Sugerencias categorizado -->
+  <div class="section">
+    <div class="sec-label">Análisis de sugerencias de mejora</div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Categorías de sugerencias</div>
+        <div class="card-note">34 comentarios con contenido válido · clasificados por tema</div>
+        <div class="bar-row" style="margin-top:8px"><span class="bl">Presentación/claridad</span><div class="bt"><div class="bf" style="width:100%;background:#3266ad;color:#fff">13</div></div><span class="bv">38.2%</span></div>
+        <div class="bar-row"><span class="bl">Logística/dinámica</span><div class="bt"><div class="bf" style="width:61%;background:#73b0d8;color:#fff">8</div></div><span class="bv">23.5%</span></div>
+        <div class="bar-row"><span class="bl">Todo positivo</span><div class="bt"><div class="bf" style="width:38%;background:#9FE1CB;color:#0F6E56">5</div></div><span class="bv">14.7%</span></div>
+        <div class="bar-row"><span class="bl">Difusión</span><div class="bt"><div class="bf" style="width:23%;background:#f0c060;color:#854F0B">3</div></div><span class="bv">8.8%</span></div>
+        <div class="bar-row"><span class="bl">Otros</span><div class="bt"><div class="bf" style="width:38%;background:#D3D1C7;color:#5F5E5A">5</div></div><span class="bv">14.7%</span></div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin-top:12px">La mayor oportunidad de mejora está en la presentación: hablar con más fluidez, no leer las diapositivas y usar ejemplos prácticos.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Comentarios destacados</div>
+        <div class="card-note">Selección representativa de respuestas libres</div>
+        <div class="quote">"No leer la presentación y estudiar el tema"</div>
+        <div class="quote">"Más dinamismo y actividades dinámicas"</div>
+        <div class="quote">"Mayor difusión del evento, apenas me pude enterar hoy mismo"</div>
+        <div class="quote">"Letra más grande en las diapositivas"</div>
+        <div class="quote">"Deberían hacerlo más seguido, excelente info"</div>
+        <div class="quote">"Se esforzaron demasiado, merecen un 10"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusiones -->
+  <div class="section">
+    <div class="sec-label">Conclusiones y recomendaciones</div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+        <div style="padding-right:20px;border-right:.5px solid var(--color-border-tertiary)">
+          <p style="font-size:12px;font-weight:500;margin-bottom:10px;color:var(--color-text-secondary)">FORTALEZAS IDENTIFICADAS</p>
+          <div class="insight-row"><i class="ti ti-circle-check ii" style="color:var(--color-text-success)" aria-hidden="true"></i><span>Satisfacción general <strong>muy alta</strong>: 89.6% positiva y NPS de +44.8, resultados sobresalientes para un evento universitario.</span></div>
+          <div class="insight-row"><i class="ti ti-circle-check ii" style="color:var(--color-text-success)" aria-hidden="true"></i><span>Impacto educativo real y medible: 8 de cada 10 asistentes reportaron aprendizaje concreto y aplicable.</span></div>
+          <div class="insight-row"><i class="ti ti-circle-check ii" style="color:var(--color-text-success)" aria-hidden="true"></i><span>Alcance interdisciplinario: 8 carreras representadas, siendo Relaciones Internacionales e Ing. Civil con 100% satisfacción positiva.</span></div>
+          <div class="insight-row" style="border:none"><i class="ti ti-circle-check ii" style="color:var(--color-text-success)" aria-hidden="true"></i><span>Participación masiva entre 13:35 y 13:45, indicando buen momentum y flujo del evento.</span></div>
+        </div>
+        <div style="padding-left:20px">
+          <p style="font-size:12px;font-weight:500;margin-bottom:10px;color:var(--color-text-secondary)">ÁREAS DE MEJORA PARA PRÓXIMA EDICIÓN</p>
+          <div class="insight-row"><i class="ti ti-arrow-up-right ii" style="color:var(--color-text-warning)" aria-hidden="true"></i><span><strong>Preparación del discurso</strong>: la queja más frecuente fue leer las diapositivas. Se recomienda practicar la presentación sin depender del texto.</span></div>
+          <div class="insight-row"><i class="ti ti-arrow-up-right ii" style="color:var(--color-text-warning)" aria-hidden="true"></i><span><strong>Dinámica e interacción</strong>: más actividades participativas con el público para aumentar el engagement.</span></div>
+          <div class="insight-row"><i class="ti ti-arrow-up-right ii" style="color:var(--color-text-warning)" aria-hidden="true"></i><span><strong>Difusión anticipada</strong>: varios asistentes se enteraron el mismo día. Una campaña previa ampliaría el alcance.</span></div>
+          <div class="insight-row" style="border:none"><i class="ti ti-arrow-up-right ii" style="color:var(--color-text-warning)" aria-hidden="true"></i><span><strong>Logística</strong>: espacio más amplio, aire acondicionado y opciones de snacks mejorarían la experiencia.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const tc = isDark ? '#aaa' : '#666';
+const gc = isDark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.05)';
+
+new Chart(document.getElementById('satPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Excelente','Buena','Regular','Mala'],
+    datasets: [{ data: [53,33,9,1], backgroundColor: ['#3266ad','#73b0d8','#f0c060','#e05a4a'], borderWidth: 0, hoverOffset: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '62%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} (${Math.round(c.raw/96*100)}%)` } }
+    }
+  }
+});
+
+new Chart(document.getElementById('reacChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['No sabía (reiniciaba datos)','Ya sabía revisar X/Twitter'],
+    datasets: [{ data: [65,31], backgroundColor: ['#e05a4a','#1D9E75'], borderWidth: 0, hoverOffset: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '62%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} (${Math.round(c.raw/96*100)}%)` } }
+    }
+  }
+});
+
+new Chart(document.getElementById('utilChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Aprendí mucho','Solo vine por puntos','Saturación de info'],
+    datasets: [{ data: [78,9,9], backgroundColor: ['#1D9E75','#f0c060','#e09060'], borderRadius: 4, borderSkipped: false }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw} respuestas (${Math.round(c.raw/96*100)}%)` } }
+    },
+    scales: {
+      x: { ticks: { color: tc, font: { size: 11 } }, grid: { color: gc }, border: { display: false }, max: 90 },
+      y: { ticks: { color: tc, font: { size: 11 } }, grid: { display: false }, border: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('timeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['13:10','13:20','13:25','13:30','13:35','13:40','13:45','13:50','13:55','14:05','14:10','15:55'],
+    datasets: [{
+      label: 'Respuestas',
+      data: [4,8,8,10,14,30,15,2,2,1,1,1],
+      backgroundColor: (ctx) => ctx.dataIndex === 5 ? '#3266ad' : '#b3cfed',
+      borderRadius: 3, borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw} respuestas` } }
+    },
+    scales: {
+      x: { ticks: { color: tc, font: { size: 11 }, autoSkip: false, maxRotation: 45 }, grid: { display: false }, border: { display: false } },
+      y: { ticks: { color: tc, font: { size: 11 }, stepSize: 5 }, grid: { color: gc }, border: { display: false } }
+    }
+  }
+});
+</script>
